@@ -1,0 +1,6 @@
+*.csv
+*.xlsx
+*.pdf
+!docs/sample.xlsx
+!dev/fixtures/*.csv
+plans/

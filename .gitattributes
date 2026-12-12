@@ -1,0 +1,6 @@
+# Keep text files with LF line endings on every computer, so diffs stay clean.
+* text=auto eol=lf
+
+# Spreadsheets and PDFs are binary: never change or diff them as text.
+*.xlsx binary
+*.pdf binary

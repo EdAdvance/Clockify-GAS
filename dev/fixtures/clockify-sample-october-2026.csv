@@ -1,0 +1,27 @@
+Project,Client,Description,Task,User,Group,Email,Tags,Billable,Start Date,Start Time,End Date,End Time,Duration (h),Duration (decimal),Billable Rate (USD),Billable Amount (USD),Date of creation
+Maple Grove 26-27,Maple Grove,"Maple Grove | Replaced classroom projector bulbs and tested audio",,Alex Rivera,,arivera@example.org,,Yes,10/01/2026,08:00:00 AM,10/01/2026,12:00:00 PM,04:00:00,4.00,,,10/01/2026
+Maple Grove 26-27,Maple Grove,"Maple Grove | On site",,Alex Rivera,,arivera@example.org,,Yes,10/06/2026,08:00:00 AM,10/06/2026,12:00:00 PM,04:00:00,4.00,,,10/06/2026
+Maple Grove 26-27,Maple Grove,"Maple Grove | Imaged six student laptops and updated inventory",,Alex Rivera,,arivera@example.org,,Yes,10/13/2026,08:00:00 AM,10/13/2026,01:00:00 PM,05:00:00,5.00,,,10/13/2026
+Maple Grove 26-27,Maple Grove,"Maple Grove | Configured new staff accounts and printer access",,Alex Rivera,,arivera@example.org,,Yes,10/20/2026,08:00:00 AM,10/20/2026,01:00:00 PM,05:00:00,5.00,,,11/03/2026
+Cedar Hill 26-27,Cedar Hill,"Cedar Hill | On site support",,Blair Chen,,bchen@example.org,,Yes,10/02/2026,08:00:00 AM,10/02/2026,12:00:00 PM,04:00:00,4.00,,,10/02/2026
+Cedar Hill 26-27,Cedar Hill,"CHS | On site",,Blair Chen,,bchen@example.org,,Yes,10/09/2026,08:00:00 AM,10/09/2026,12:00:00 PM,04:00:00,4.00,,,10/09/2026
+Cedar Hill 26-27,Cedar Hill,"Cedar Hill | Replaced switch in network closet and updated firmware",,Blair Chen,,bchen@example.org,,Yes,10/16/2026,08:00:00 AM,10/16/2026,12:30:00 PM,04:30:00,4.50,,,10/16/2026
+Cedar Hill 26-27,Cedar Hill,"Cedar Hill | Trained techs on new access points and cleaned up cabling",,Blair Chen,,bchen@example.org,,Yes,10/23/2026,08:00:00 AM,10/23/2026,12:00:00 PM,04:00:00,4.00,,,11/09/2026
+Riverside 26-27,Riverside,"RVA - Onsite - Dorm wifi;",,Casey Park,,cpark@example.org,,Yes,10/06/2026,09:00:00 AM,10/06/2026,03:30:00 PM,06:30:00,6.50,,,10/06/2026
+Riverside 26-27,Riverside,"RVA | Phishing cleanup, mail delivery issue, tablet setup, team meeting",,Casey Park,,cpark@example.org,,Yes,10/07/2026,07:00:00 AM,10/07/2026,03:00:00 PM,08:00:00,8.00,,,10/07/2026
+Riverside 26-27,Riverside,"RVA |",,Casey Park,,cpark@example.org,,Yes,10/14/2026,08:00:00 AM,10/14/2026,12:00:00 PM,04:00:00,4.00,,,10/14/2026
+Riverside 26-27,Riverside,"RVA - Onsite - ticket backlog",,Casey Park,,cpark@example.org,,Yes,10/15/2026,09:00:00 AM,10/15/2026,10:25:00 AM,01:25:00,1.42,,,10/15/2026
+Riverside 26-27,Riverside,"RVA - Onsite - ticket backlog",,Casey Park,,cpark@example.org,,Yes,10/19/2026,09:00:00 AM,10/19/2026,03:30:00 PM,06:30:00,6.50,,,10/19/2026
+Riverside 26-27,Riverside,"RVA - Onsite - Reconnect projectors to wifi",,Alex Rivera,,arivera@example.org,,Yes,10/15/2026,10:00:00 AM,10/15/2026,11:00:00 AM,01:00:00,1.00,,,10/15/2026
+SSA 26-27,SSA,"SSA - Install printer and docking station + Travel",,Alex Rivera,,arivera@example.org,,Yes,10/15/2026,10:25:00 AM,10/15/2026,11:25:00 AM,01:00:00,1.00,,,10/15/2026
+SSA 26-27,SSA,"SSA | help set up authenticator",,Blair Chen,,bchen@example.org,,Yes,10/22/2026,01:00:00 PM,10/22/2026,02:00:00 PM,01:00:00,1.00,,,10/22/2026
+SSA 26-27,SSA,"SSA - Onsite bi-weekly visit",,Blair Chen,,bchen@example.org,,Yes,10/27/2026,09:00:00 AM,10/27/2026,12:00:00 PM,03:00:00,3.00,,,10/27/2026
+SSA 26-27,SSA,"SSA - Remote fax setup for front desk",,Alex Rivera,,arivera@example.org,,Yes,10/28/2026,02:00:00 PM,10/28/2026,02:30:00 PM,00:30:00,0.50,,,10/28/2026
+Hillcrest 26-27,Hillcrest,"Hillcrest - Onsite - set up copier on print server; NVR account setup",,Casey Park,,cpark@example.org,,Yes,10/20/2026,08:10:00 AM,10/20/2026,12:10:00 PM,04:00:00,4.00,,,10/20/2026
+Hillcrest 26-27,Hillcrest,"Hillcrest | Updated firewall rules and patched servers",,Casey Park,,cpark@example.org,,Yes,10/29/2026,08:00:00 AM,10/29/2026,12:00:00 PM,04:00:00,4.00,,,11/10/2026
+Oakdale 26-27,Oakdale,"Oakdale | Help clerk with label maker, investigate licensing issue",,Blair Chen,,bchen@example.org,,Yes,10/22/2026,01:30:00 PM,10/22/2026,02:30:00 PM,01:00:00,1.00,,,10/22/2026
+Oakdale 26-27,Oakdale,"Oakdale | Replaced UPS battery in server room",,Blair Chen,,bchen@example.org,,Yes,10/05/2026,09:00:00 AM,10/05/2026,12:00:00 PM,03:00:00,3.00,,,10/05/2026
+Pine Ridge 26-27,Pine Ridge,"Pine Ridge | Set up laptops for new fire department staff",,Alex Rivera,,arivera@example.org,,Yes,10/21/2026,09:00:00 AM,10/21/2026,01:00:00 PM,04:00:00,4.00,,,10/21/2026
+Pine Ridge 26-27,Pine Ridge,"Pine Ridge | Backup verification and Windows updates",,Alex Rivera,,arivera@example.org,,Yes,10/28/2026,09:00:00 AM,10/28/2026,11:15:00 AM,02:15:00,2.25,,,10/28/2026
+RPC 26-27,RPC,"RPC | Migrated shared drive to new storage",,Casey Park,,cpark@example.org,,Yes,10/26/2026,01:00:00 PM,10/26/2026,03:15:00 PM,02:15:00,2.25,,,10/26/2026
+Internal,Internal,"Internal | Team meeting about ticket queue",,Alex Rivera,,arivera@example.org,,Yes,10/30/2026,08:00:00 AM,10/30/2026,09:00:00 AM,01:00:00,1.00,,,10/30/2026
