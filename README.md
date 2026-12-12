@@ -25,7 +25,7 @@ A script for a billing Google Sheet. It turns the time your team logs in Clockif
 
 - A Google Sheet for billing. One sheet per fiscal year works well.
 - Admin access to your Clockify workspace, so the script can see everyone's time.
-- A Clockify paid plan is recommended. The Free plan allows only about two pulls an hour.
+- A Clockify paid plan is recommended. The Free plan allows 30 API requests an hour for the whole workspace, about two pulls an hour, while paid plans allow many requests a second. See Clockify's [API limits](https://clockify.me/help/getting-started/webhook-and-api-limitations).
 - The Gmail account the emails should come from.
 
 ## Documents
