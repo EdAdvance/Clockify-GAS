@@ -68,6 +68,8 @@ The top of the script has a few settings. To change one, go to **Extensions > Ap
 |---|---|---|
 | `INVOICE_EMAIL_SUBJECT` | Subject line of invoice emails, for example `Acme Consulting Invoice` | `Invoice` |
 | `EMAIL_SIGNATURE` | Signature used when your Gmail signature can't be found | blank |
+| `INVOICE_CC`, `INVOICE_BCC` | Addresses copied (Cc) or blind-copied (Bcc) on every invoice email, separated by commas, for example `billing@example.org` | blank |
+| `KICKBACK_CC`, `KICKBACK_BCC` | The same, for kick-back emails | blank |
 | `FISCAL_YEAR_START_MONTH` | First month of your fiscal year (1 is January). With `7` (July), month tabs are named like `November 26-27`. | `1` (January) |
 | `LONG_ENTRY_HOURS` | Entries longer than this get flagged | `9` |
 | `FILLER_WORDS` | Words that don't count as detail in a description. Add or remove words in lowercase, each in quotes and followed by a comma, like `'onsite',`. | Common words like `onsite`, `remote`, `support`, `the` |

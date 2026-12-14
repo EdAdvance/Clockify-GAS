@@ -35,6 +35,7 @@ Some messages show inside another one, like "Pull and audit stopped", "Check fai
 | Skipped (no email on file): (user) | That user has no email address in Clockify. | Add their email in Clockify, or email them yourself. |
 | No signature was added. | The script couldn't find your signature. | See "Email signature" below. |
 | The same entries were drafted again | Every run drafts all entries still marked Kick back. | Set entries to `Fixed` or `OK` once they're handled. Delete the extra drafts in Gmail. |
+| Fix the email address(es) in these settings ... | A Cc or Bcc setting has a typo, or a name next to an address. | Fix it at the top of the script. Use addresses only, separated by commas. No drafts were created. |
 
 ## Write hours to month tab
 
@@ -67,6 +68,7 @@ Some messages show inside another one, like "Pull and audit stopped", "Check fai
 | Skipped: (customer): fix the Email cell ... isn't an email address | The Email cell has a typo, like `name@domain` with nothing after it. | Fix the address, then run it again. Customers already drafted aren't drafted twice. |
 | Note: Contact has (number) name(s) but Email has (number) address(es) | Contact and Email have different numbers of entries. | The draft still goes to every address, just without names. To include names, make the two lists match. |
 | No signature was added. | The script couldn't find your signature. | See "Email signature" below. |
+| Fix the email address(es) in these settings ... | A Cc or Bcc setting has a typo, or a name next to an address. | Fix it at the top of the script. Use addresses only, separated by commas. No drafts were created. |
 
 ## Messages from Google
 

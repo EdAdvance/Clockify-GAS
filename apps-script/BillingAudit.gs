@@ -270,9 +270,12 @@ function draftKickbacks() {
     ui.alert('Nothing to kick back', 'No entries are marked Fix (without a status) or "Kick back".', ui.ButtonSet.OK);
     return;
   }
+  const copy = copyOptions_(SETTINGS, 'KICKBACK');
+  if (copy.error) { ui.alert(copy.error); return; }
   const preview = emails.map(e => `${byUser[e].name}: ${byUser[e].rows.length} entries`).join('\n');
   const ok = ui.alert('Create Gmail drafts?',
-    `This creates one draft per Clockify user in your Gmail Drafts folder. Nothing is sent.\n\n${preview}`, ui.ButtonSet.OK_CANCEL);
+    'This creates one draft per Clockify user in your Gmail Drafts folder. Nothing is sent.\n\n' +
+    (copy.summary ? `${copy.summary}\n\n` : '') + preview, ui.ButtonSet.OK_CANCEL);
   if (ok !== ui.Button.OK) return;
 
   const statusCol = c['Status'] + 1;
@@ -283,7 +286,7 @@ function draftKickbacks() {
     const cells = (v) => [v[c['Date']], v[c['Client']], `${v[c['Start']]} to ${v[c['End']]}`, v[c['Hours']],
       v[c['Description']], v[c['Issues']]];
     const body = kickbackEmail_(first, fi.label, t.rows.map(r => cells(r.v)), signature);
-    GmailApp.createDraft(email, `Clockify entries to update for ${fi.label}`, body.text, { htmlBody: body.html });
+    GmailApp.createDraft(email, `Clockify entries to update for ${fi.label}`, body.text, Object.assign({ htmlBody: body.html }, copy.opts));
     t.rows.forEach(r => {
       if (r.v[c['Status']] === '') sheet.getRange(HEADER_ROW + 1 + r.i, statusCol).setValue('Kick back');
     });
@@ -428,8 +431,11 @@ function draftInvoiceEmails() {
       (problems.length ? `\n\nSkipped:\n${problems.join('\n')}` : ''), ui.ButtonSet.OK);
     return;
   }
+  const copy = copyOptions_(SETTINGS, 'INVOICE');
+  if (copy.error) { ui.alert(copy.error); return; }
   const ok = ui.alert('Create invoice email drafts?',
     'Nothing is sent. The drafts have no attachment; attach each invoice PDF in Gmail before sending.\n\n' +
+    (copy.summary ? `${copy.summary}\n\n` : '') +
     todo.map(t => `${t.name}${t.invoiceNo ? ` (invoice ${t.invoiceNo})` : ''}\n   To: ${t.to.join(', ')}` +
       (t.note ? `\n   Note: ${t.note}` : '')).join('\n') +
     (problems.length ? `\n\nSkipped:\n${problems.join('\n')}` : ''), ui.ButtonSet.OK_CANCEL);
@@ -440,7 +446,7 @@ function draftInvoiceEmails() {
   const body = invoiceEmail_(greeting, fi.label, signature);
   const stamp = Utilities.formatDate(new Date(), tz, 'M/d/yyyy h:mm a');
   todo.forEach(t => {
-    GmailApp.createDraft(t.to.join(', '), SETTINGS.INVOICE_EMAIL_SUBJECT, body.text, { htmlBody: body.html });
+    GmailApp.createDraft(t.to.join(', '), SETTINGS.INVOICE_EMAIL_SUBJECT, body.text, Object.assign({ htmlBody: body.html }, copy.opts));
     tab.getRange(t.row, c['Email drafted'] + 1).setValue(stamp);
   });
   ui.alert('Drafts created',

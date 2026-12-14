@@ -10,6 +10,7 @@ Everything is in the **Billing** menu of your Google Sheet. Nothing is ever sent
 2. **Review the audit.** Look at the yellow rows on Audit Summary, then the red and yellow rows on Audit Entries. Set each entry's **Status**.
 3. **Send kick-backs.** Go to **Billing > Draft kick-back emails**.
    - It creates one Gmail draft per Clockify user, listing their entries marked **Fix** (with no Status) or marked **Kick back**.
+   - If the `KICKBACK_CC` or `KICKBACK_BCC` setting is filled in, every draft copies those addresses.
    - Those entries are then marked **Kick back**.
    - Review the drafts and send them from Gmail.
 4. **Pull again after fixes.** Once users fix their entries, pull the same month again.
@@ -27,6 +28,7 @@ Everything is in the **Billing** menu of your Google Sheet. Nothing is ever sent
 ### The invoice email
 
 - **To:** every contact on the customer's Clients row, with their names
+- **Cc / Bcc:** the `INVOICE_CC` and `INVOICE_BCC` settings, if filled in
 - **Subject:** the `INVOICE_EMAIL_SUBJECT` setting
 - **Body:**
 
