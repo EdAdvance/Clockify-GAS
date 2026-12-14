@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node dev/run-tests.mjs"
+  },
+  "devDependencies": {
+    "csv-parse": "^7.0.3"
+  }
+}

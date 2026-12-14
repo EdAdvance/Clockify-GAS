@@ -1,6 +1,6 @@
 // Tests for the pure logic in apps-script/BillingAudit.gs, using a made-up Clockify "Detailed" CSV export
 // (dev/fixtures/clockify-sample-october-2026.csv). All customers, users, and descriptions are fictional.
-// Run with dev/run-tests.ps1. ROWS (the CSV rows) is defined by the runner.
+// Run with npm test. ROWS (the CSV rows) is defined by the runner.
 (function () {
   const OFFSET_HOURS = 4; // The sample export is in Eastern Daylight Time (UTC-4)
   const out = [];

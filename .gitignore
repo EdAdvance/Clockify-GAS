@@ -4,3 +4,6 @@
 !docs/sample.xlsx
 !dev/fixtures/*.csv
 plans/
+node_modules/
+.clasp.json
+.clasprc.json
