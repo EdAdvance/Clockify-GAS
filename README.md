@@ -46,3 +46,13 @@ A script for a billing Google Sheet. It turns the time your team logs in Clockif
 | `dev/` | Tools for whoever maintains the script |
 
 Spreadsheets, CSV exports, and PDFs other than the sample are never added to git, so real billing data stays on your computer.
+
+## Development
+
+You need the current LTS release of [Node.js](https://nodejs.org).
+
+| Command | What it does |
+|---|---|
+| `npm ci` | Installs the tools. Run it first. |
+| `npm test` | Runs the tests against a made-up Clockify export in `dev/fixtures/`. |
+| `npm run lint` | Checks the code for mistakes. |

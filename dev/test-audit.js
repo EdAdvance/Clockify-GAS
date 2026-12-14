@@ -93,7 +93,7 @@
   const clients2 = buildClients_(reversedHeader, reversedRows, fmtDate);
   check('columns found by header name in any order', JSON.stringify(clients2.byCustomer['riverside academy']) === JSON.stringify(clients.byCustomer['riverside academy']));
   let threw = false;
-  try { buildClients_(['Name', 'Rate'], [], fmtDate); } catch (e) { threw = true; }
+  try { buildClients_(['Name', 'Rate'], [], fmtDate); } catch { threw = true; }
   check('missing Customer header is reported', threw);
   log('--- Month tab formulas');
   const f = monthRowFormulas_(5, 'Clients (draft)');

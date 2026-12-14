@@ -1,9 +1,12 @@
 {
   "private": true,
   "scripts": {
-    "test": "node dev/run-tests.mjs"
+    "test": "node dev/run-tests.mjs",
+    "lint": "eslint"
   },
   "devDependencies": {
-    "csv-parse": "^7.0.3"
+    "@eslint/js": "^10.0.1",
+    "csv-parse": "^7.0.3",
+    "eslint": "^10.17.0"
   }
 }

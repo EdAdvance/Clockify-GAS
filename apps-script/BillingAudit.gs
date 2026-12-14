@@ -546,7 +546,7 @@ function getLookups_(wid, forceRefresh, run) {
     clients: clients,
     projects: projects,
   };
-  try { cache.put(cacheKey, JSON.stringify(lookups), 3600); } catch (e) { /* too large to cache */ }
+  try { cache.put(cacheKey, JSON.stringify(lookups), 3600); } catch { /* too large to cache */ }
   return lookups;
 }
 
@@ -757,7 +757,7 @@ function detailWords_(desc, clientName, clientRow, settings) {
   });
   const filler = {};
   settings.FILLER_WORDS.forEach(w => { filler[w] = true; });
-  return (s.match(/[a-z0-9][a-z0-9'\/&+.-]*/g) || [])
+  return (s.match(/[a-z0-9][a-z0-9'/&+.-]*/g) || [])
     .map(w => w.replace(/[.'-]+$/, ''))
     .filter(w => w && !filler[w]);
 }
