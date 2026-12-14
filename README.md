@@ -42,7 +42,7 @@ A script for a billing Google Sheet. It turns the time your team logs in Clockif
 | Folder | What's in it |
 |---|---|
 | `docs/` | The guides above and the sample Clients tab |
-| `apps-script/` | `BillingAudit.gs`, the script you paste into your Google Sheet |
+| `apps-script/` | `BillingAudit.gs`, the script you paste into your Google Sheet. Copy it from the latest release on this project's Releases page. |
 | `dev/` | Tools for whoever maintains the script |
 
 Spreadsheets, CSV exports, and PDFs other than the sample are never added to git, so real billing data stays on your computer.

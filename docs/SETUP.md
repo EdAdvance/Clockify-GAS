@@ -31,7 +31,7 @@ In Clockify, open your profile settings, find the API section, and generate a ke
 
 1. In the Google Sheet, go to **Extensions > Apps Script**.
 2. If the editor shows only an empty `function myFunction() {}`, delete it. If there's other code you use, leave it alone. Instead, click **+** next to **Files**, choose **Script**, and name the new file `BillingAudit`.
-3. Paste in the entire contents of [apps-script/BillingAudit.gs](../apps-script/BillingAudit.gs).
+3. Paste in the entire contents of `BillingAudit.gs` from the latest release on this project's Releases page.
 4. Press **Ctrl+S** to save.
 
 ## Step 5: Turn on the Gmail service
