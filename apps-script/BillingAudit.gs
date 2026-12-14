@@ -17,6 +17,10 @@ const SETTINGS = {
     'and', 'the', 'for', 'with', 'to', 'of', 'a', 'an', 'at', 'in', 'day', 'time',
   ],
   INVOICE_EMAIL_SUBJECT: 'Invoice',
+  INVOICE_CC: '',               // Copied on every invoice draft. Separate addresses with commas.
+  INVOICE_BCC: '',
+  KICKBACK_CC: '',
+  KICKBACK_BCC: '',
   EMAIL_SIGNATURE: '',          // Used when your Gmail signature can't be read. \n starts a new line.
 };
 
@@ -637,6 +641,24 @@ function recipients_(names, emails) {
     return { to: emails.slice(), note: `Contact has ${names.length} name(s) but Email has ${emails.length} address(es), so names were left off` };
   }
   return { to: emails.map((e, i) => `"${names[i].replace(/["\\]/g, '')}" <${e}>`), note: '' };
+}
+
+function copyOptions_(settings, prefix) {
+  const opts = {}, lines = [], bad = [];
+  ['CC', 'BCC'].forEach(k => {
+    const name = `${prefix}_${k}`;
+    badEmails_(settings[name]).forEach(e => bad.push(`${name}: "${e}"`));
+    const list = parseEmails_(settings[name]).join(', ');
+    if (!list) return;
+    opts[k.toLowerCase()] = list;
+    lines.push(`${k === 'CC' ? 'Cc' : 'Bcc'}: ${list}`);
+  });
+  return {
+    opts: opts,
+    summary: lines.join('\n'),
+    error: bad.length ? 'Fix the email address(es) in these settings at the top of the script (Extensions > Apps Script), ' +
+      `then run this again:\n${bad.join('\n')}` : '',
+  };
 }
 
 function buildClients_(header, rows, fmtDate) {

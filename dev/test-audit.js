@@ -308,6 +308,20 @@
   check('semicolons and extra spaces work too', sameList(parseNames_(' Ann  Lee ; Bo Diaz,'), ['Ann Lee', 'Bo Diaz']));
   check('quotes in a name are dropped', recipients_(['Robert "Bob" Smith'], ['bob@x.org']).to[0] === '"Robert Bob Smith" <bob@x.org>');
 
+  log('--- Cc and Bcc settings');
+  check('Cc/Bcc settings start blank', ['INVOICE_CC', 'INVOICE_BCC', 'KICKBACK_CC', 'KICKBACK_BCC'].every(k => SETTINGS[k] === ''));
+  const blank = copyOptions_(SETTINGS, 'INVOICE');
+  check('blank settings add nothing', JSON.stringify(blank.opts) === '{}' && blank.summary === '' && blank.error === '', JSON.stringify(blank));
+  const missing = copyOptions_({}, 'KICKBACK');
+  check('missing settings add nothing', JSON.stringify(missing.opts) === '{}' && missing.summary === '' && missing.error === '');
+  const mixed = copyOptions_({ INVOICE_CC: 'a@x.org; b@y.org,', INVOICE_BCC: ' c@z.org ' }, 'INVOICE');
+  check('mixed separators parsed', JSON.stringify(mixed.opts) === '{"cc":"a@x.org, b@y.org","bcc":"c@z.org"}' &&
+    mixed.summary === 'Cc: a@x.org, b@y.org\nBcc: c@z.org' && mixed.error === '', JSON.stringify(mixed));
+  check('invoice settings do not copy kick-backs', JSON.stringify(copyOptions_({ INVOICE_CC: 'a@x.org' }, 'KICKBACK').opts) === '{}');
+  const typoCopy = copyOptions_({ KICKBACK_BCC: 'ok@x.org, sam@town' }, 'KICKBACK');
+  check('typo in a setting is an error naming the setting', /\nKICKBACK_BCC: "sam@town"$/.test(typoCopy.error), typoCopy.error);
+  check('a name next to an address is an error', copyOptions_({ INVOICE_CC: 'Jane <jane@x.org>' }, 'INVOICE').error.indexOf('INVOICE_CC: "Jane"') >= 0);
+
   log('--- Kick-back emails');
   const kbRows = [['10/15/2026', 'Riverside Academy', '9:00 AM to 10:25 AM', '1.42', 'RVA - Onsite - ticket backlog <tickets>',
     'Length 1:25 (1.42 hrs) is not in 15-minute steps']];
