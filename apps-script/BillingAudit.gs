@@ -486,9 +486,7 @@ function clockifyRequest_(path, params) {
   }
   if (code === 401) throw new Error('Clockify did not accept the API key. Set it again with Billing > Set Clockify API key.');
   if (code >= 300) {
-    const err = new Error(`Clockify error ${code} on ${path}: ${resp.getContentText().slice(0, 300)}`);
-    err.httpCode = code;
-    throw err;
+    throw Object.assign(new Error(`Clockify error ${code} on ${path}: ${resp.getContentText().slice(0, 300)}`), { httpCode: code });
   }
   return { data: JSON.parse(resp.getContentText()), headers: resp.getHeaders() };
 }
@@ -978,7 +976,7 @@ function summarizeClients_(entries, ctx) {
       changed: g.changed, notes: notes, needsCheck: notes.some(n => n.attention),
     };
   });
-  rows.sort((a, b) => (b.needsCheck - a.needsCheck) ||
+  rows.sort((a, b) => (Number(b.needsCheck) - Number(a.needsCheck)) ||
     String(a.customer || a.clockifyClient).localeCompare(String(b.customer || b.clockifyClient)));
   return rows;
 }
