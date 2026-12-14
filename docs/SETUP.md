@@ -71,6 +71,7 @@ The top of the script has a few settings. To change one, go to **Extensions > Ap
 | `INVOICE_CC`, `INVOICE_BCC` | Addresses copied (Cc) or blind-copied (Bcc) on every invoice email, separated by commas, for example `billing@example.org` | blank |
 | `KICKBACK_CC`, `KICKBACK_BCC` | The same, for kick-back emails | blank |
 | `FISCAL_YEAR_START_MONTH` | First month of your fiscal year (1 is January). With `7` (July), month tabs are named like `November 26-27`. | `1` (January) |
+| `BILLABLE_ONLY` | `true` counts only time marked billable in Clockify toward Hourly customers' hours. `false` counts all time. Flat and Track only customers always count all time. | `false` |
 | `LONG_ENTRY_HOURS` | Entries longer than this get flagged | `9` |
 | `FILLER_WORDS` | Words that don't count as detail in a description. Add or remove words in lowercase, each in quotes and followed by a comma, like `'onsite',`. | Common words like `onsite`, `remote`, `support`, `the` |
 

@@ -95,6 +95,9 @@
   let threw = false;
   try { buildClients_(['Name', 'Rate'], [], fmtDate); } catch { threw = true; }
   check('missing Customer header is reported', threw);
+  const cased = buildClients_(['Customer', 'Billing type'], [['A', 'Track Only'], ['B', 'flat'], ['C', 'ignore'], ['D', 'HOURLY']], fmtDate)
+    .rows.map(r => r.billing).join(',');
+  check('billing type matches whatever the capital letters', cased === 'Track only,Flat,Ignore,Hourly', cased);
   log('--- Month tab formulas');
   const f = monthRowFormulas_(5, 'Clients (draft)');
   check('lookups use the Clients tab and header names', f.id.indexOf("INDEX('Clients (draft)'!$A:$AZ,MATCH($A5,'Clients (draft)'!$A:$A,0),MATCH(\"Billing ID\",'Clients (draft)'!$1:$1,0))") >= 0 &&
@@ -139,6 +142,11 @@
   check('row with a batch # is kept even with 0 hours', names2.indexOf('Cedar Hill School') >= 0 && p2.changes.some(c => c.indexOf('kept because') >= 0));
   check('rows you added by hand are kept as is', names2.indexOf('Partner Vendor') >= 0 && p2.rows.filter(r => r.customer === 'Partner Vendor')[0].note === 'Q1 commission');
   check('still A to Z', JSON.stringify(names2) === JSON.stringify(sortMonthRows_(p2.rows).map(r => r.customer)));
+  const goneWritten = {};
+  goneWritten[norm_('Former Customer')] = 2;
+  const pGone = planMonthRows_([blankRow('Former Customer', 2, { invoice: 'Yes' })], {}, goneWritten);
+  check('row the script added is removed when its customer drops off the audit', pGone.rows.length === 0 &&
+    pGone.changes.some(c => c.indexOf('Former Customer: removed') === 0), JSON.stringify(pGone));
   check('no changes when already up to date', planMonthRows_(p1.rows, audit, p1.written).changes.length === 0,
     JSON.stringify(planMonthRows_(p1.rows, audit, p1.written).changes));
   check('amount formula by billing type', f.amount === '=IF($A5="","",IF($C5="Flat",N($E5),IF($C5="Hourly",N($D5)*N($E5),IF($C5="Track only",0,""))))', f.amount);
@@ -152,6 +160,24 @@
   check('typed Billing ID stays text', otherRow[1] === "'1011-0");
   const pTyped = planMonthRows_([blankRow('Partner Vendor', '', { invoice: 'Yes', typed: { amount: 1234.5 } })], {}, {});
   check('typed values survive planning the month tab', pTyped.rows[0].typed.amount === 1234.5 && pTyped.changes.length === 0);
+  const K = MONTH_HEADERS.length;
+  const line = (cells, extra) => cells.concat(Array(K - cells.length).fill('')).concat(extra || []);
+  const tabOf = rows => {
+    const all = [MONTH_HEADERS.slice()].concat(rows);
+    return {
+      getName: () => 'November 2026', getLastRow: () => all.length, getLastColumn: () => Math.max(...all.map(r => r.length)),
+      getRange: (r, c, nr, nc) => ({ getDisplayValues: () => all.slice(r - 1, r - 1 + nr)
+        .map(x => Array.from({ length: nc }, (_, j) => String(x[c - 1 + j] == null ? '' : x[c - 1 + j]))) }),
+    };
+  };
+  const body = [line(['Oakdale', '', 'Hourly', '13.50']), line([]), line(['Total', '', '', '13.50'])];
+  check('month tab with nothing extra can be rewritten', monthTabStray_(tabOf(body)) === '');
+  const noName = monthTabStray_(tabOf([body[0], line(['', '', '', '', '', '', '', '', '', '', 'batch closed'])].concat(body.slice(2))));
+  check('text in a row with no Customer stops the rewrite', noName.indexOf('row 3, in a row with no Customer') >= 0, noName);
+  const below = monthTabStray_(tabOf(body.concat([line([]), line(['Paid 12/20'])])));
+  check('text below Total stops the rewrite', below.indexOf('row 6, below the Total row') >= 0, below);
+  const right = monthTabStray_(tabOf([line(['Oakdale'], ['', 'paid'])].concat(body.slice(1))));
+  check('a value right of Note stops the rewrite', right.indexOf('row 2, right of the "Note" column') >= 0, right);
 
   log('--- Fiscal year');
   check('fiscal info for October 2026', fi.monthKey === '2026-10' && fi.prevKey === '2026-09' &&
@@ -275,6 +301,20 @@
   const unmappedRows = summarizeClients_(entries.concat([Object.assign({}, entries[0], { id: 'u1', clientName: 'New Town', monthKey: '2026-10' })]),
     { fi: fi, clients: clients, monthStart: d(2026, 10, 1), settings: SETTINGS });
   check('Clockify client missing from Clients tab is flagged', unmappedRows.some(r => r.clockifyClient === 'New Town' && r.needsCheck && r.notes[0].text.indexOf('Not on the Clients tab') === 0));
+
+  check('all time counts unless BILLABLE_ONLY is on', SETTINGS.BILLABLE_ONLY === false);
+  const nbPair = syn.filter(e => e.id === 's1' || e.id === 's5');
+  const oak = extra => summarizeClients_(nbPair, { fi: fi, clients: clients, monthStart: d(2026, 10, 1),
+    settings: Object.assign({}, SETTINGS, extra) }).filter(r => r.customer === 'Oakdale')[0];
+  check('non-billable time counts by default', round2_(oak({}).month) === round2_(1 + syn[4].hours), String(oak({}).month));
+  const billableOnly = oak({ BILLABLE_ONLY: true });
+  check('BILLABLE_ONLY leaves non-billable time out of the hours, not the entry count', billableOnly.month === 1 &&
+    billableOnly.fytd === 1 && billableOnly.count === 2, JSON.stringify(billableOnly));
+  const flatNb = mk({ id: 'f1', clientName: 'Riverside', billable: false, start: new Date('2026-10-14T12:00:00Z'), end: new Date('2026-10-14T14:00:00Z') });
+  localize_([flatNb], fmt);
+  const flatRow = summarizeClients_([flatNb], { fi: fi, clients: clients, monthStart: d(2026, 10, 1),
+    settings: Object.assign({}, SETTINGS, { BILLABLE_ONLY: true }) }).filter(r => r.customer === 'Riverside Academy')[0];
+  check('BILLABLE_ONLY still counts all time for Flat customers', flatRow.month === 2, String(flatRow.month));
 
   log('--- Invoice emails');
   check('morning before noon, afternoon from noon', greeting_(9) === 'Good morning' && greeting_(12) === 'Good afternoon' && greeting_(16) === 'Good afternoon');

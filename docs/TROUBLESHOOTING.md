@@ -43,6 +43,9 @@ Some messages show inside another one, like "Pull and audit stopped", "Check fai
 |---|---|---|
 | Run Billing > Pull and audit a month first. | There's no audit to write from yet. | Pull and audit the month first. |
 | "(tab)" already exists, but its columns aren't the ones this script uses | A tab with that month's name was made by hand or in another layout. | Rename that tab, for example by adding "old" to the end, and run this again. The script creates a new one. |
+| "(tab)" has something in row (number), below the Total row | Updating the tab rewrites and re-sorts its rows, so that cell would be lost. | Move it to another tab, then run this again. |
+| "(tab)" has something in row (number), in a row with no Customer | That row would be dropped, often because a customer's name was cleared but not the rest of its row. | Delete the whole row, or move what you need to another tab, then run this again. |
+| "(tab)" has something in row (number), right of the "Note" column | Re-sorting would leave that cell next to the wrong customer. | Move that column to another tab, then run this again. |
 | No changes | The month tab already matches the audit. | Nothing to do. |
 | Heads up: (number) entries marked Fix are not resolved yet. | Some Fix entries aren't set to OK or Fixed. | Click Cancel and deal with them first, or OK to write anyway. |
 | Not added (not on the Clients tab yet): (names) | These Clockify clients have hours but no Clients row. | Add them to the Clients tab (or fill in **Clockify client**), pull again, then write again. |
@@ -55,6 +58,7 @@ Some messages show inside another one, like "Pull and audit stopped", "Check fai
 | No customer on the Clients tab matches that. | The name isn't on the Clients tab, or its Billing type is Ignore. | Check the spelling, or add the customer to the Clients tab. |
 | (customer) is already on "(tab)" | That customer already has a row. | Edit the existing row. |
 | "(tab)" already exists, but its columns aren't the ones this script uses | See "Write hours to month tab" above. | Rename that tab and run this again. |
+| "(tab)" has something in row (number) | See "Write hours to month tab" above. | Move it to another tab, then run this again. |
 
 ## Draft invoice emails
 

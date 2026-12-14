@@ -2,6 +2,7 @@
 
 const SETTINGS = {
   FISCAL_YEAR_START_MONTH: 1,   // 1 = January. Year-to-date pace and month tab names count from here.
+  BILLABLE_ONLY: false,         // true = Hourly customers count only time marked billable in Clockify.
   LONG_ENTRY_HOURS: 9,          // Longer entries get a Review flag.
   DETAIL_WORDS_FIX: 2,          // A description with fewer real words is Fix.
   DETAIL_WORDS_OK: 3,           // Fewer than this (but at least DETAIL_WORDS_FIX) is Review.
@@ -195,6 +196,8 @@ function pullAndAudit() {
     run.note('Writing the audit tabs');
     const docProps = PropertiesService.getDocumentProperties();
     const sameMonth = docProps.getProperty('AUDIT_MONTH') === fi.monthKey;
+    // Unset until every tab is written, so a pull that fails here can't leave tabs labeled as another month.
+    if (!sameMonth) docProps.deleteProperty('AUDIT_MONTH');
     const pulledAt = fmt(new Date(), 'M/d/yyyy h:mm a');
     const totalHours = monthEntries.reduce((t, e) => t + e.hours, 0);
     const changeText = diff.firstPull ? 'first pull for this month' :
@@ -340,6 +343,8 @@ function writeHoursToMonthTab() {
       (unmapped.length ? `\n\nClockify clients with hours that aren't on the Clients tab: ${unmapped.join(', ')}` : ''), ui.ButtonSet.OK);
     return;
   }
+  const stray = tab && monthTabStray_(tab);
+  if (stray) { ui.alert(stray); return; }
   const ok = ui.alert(`${tab ? 'Update' : 'Create'} "${fi.tabName}"?`,
     (open ? `Heads up: ${open} entries marked Fix are not resolved yet.\n\n` : '') +
     plan.changes.join('\n') +
@@ -365,6 +370,8 @@ function addCustomerToMonthTab() {
   try { clients = readClients_(ss, tz); } catch (e) { ui.alert(String(e.message || e)); return; }
   const tab = findMonthTab_(ss, fi);
   if (tab && !isMonthLayout_(tab)) { ui.alert(notMonthLayoutText_(tab.getName())); return; }
+  const stray = tab && monthTabStray_(tab);
+  if (stray) { ui.alert(stray); return; }
   const current = tab ? readMonthRows_(tab) : [];
   const resp = ui.prompt('Add a customer', 'Type the customer name as it appears on the Clients tab (part of the name is fine).',
     ui.ButtonSet.OK_CANCEL);
@@ -682,7 +689,7 @@ function buildClients_(header, rows, fmtDate) {
       active: str_(get(r, 'active')).toLowerCase() !== 'no',
       clockifyClient: str_(get(r, 'clockify')),
       aliases: str_(get(r, 'aliases')).split(',').map(a => a.trim().toLowerCase()).filter(a => a),
-      billing: BILLING_TYPES.indexOf(billing) >= 0 ? billing : 'Hourly',
+      billing: BILLING_TYPES.filter(t => t.toLowerCase() === billing.toLowerCase())[0] || 'Hourly',
       expected: parseNumber_(get(r, 'expected')),
       contractEnd: contractEnd instanceof Date ? { date: contractEnd, label: fmtDate(contractEnd) } : null,
       contractStatus: str_(get(r, 'contractStatus')),
@@ -739,8 +746,9 @@ function planMonthRows_(current, audit, written) {
     present[k] = true;
     const a = audit[k];
     const row = Object.assign({}, cur);
-    if (a && WRITES_HOURS.indexOf(a.billing) >= 0) {
-      if (a.hours > 0) {
+    // A row the script wrote whose customer left the audit counts as zero hours.
+    if (a ? WRITES_HOURS.indexOf(a.billing) >= 0 : k in written) {
+      if (a && a.hours > 0) {
         row.hours = round2_(a.hours);
         row.invoice = a.billing === 'Track only' ? 'No' : 'Yes';
         nextWritten[k] = row.hours;
@@ -923,15 +931,17 @@ function summarizeClients_(entries, ctx) {
     if (row && row.billing === 'Ignore') return;
     const g = row ? group('c:' + norm_(row.customer), row.clockifyClient || e.clientName, row)
       : group('u:' + norm_(e.clientName), e.clientName, null);
+    // Only Hourly amounts depend on hours; a Flat fee must still be invoiced if its time is non-billable.
+    const hours = s.BILLABLE_ONLY && !e.billable && row && row.billing === 'Hourly' ? 0 : e.hours;
     if (e.monthKey === fi.monthKey) {
-      g.month += e.hours;
+      g.month += hours;
       g.count++;
       if (e.severity === 'Fix') g.fix++;
       else if (e.severity === 'Review') g.review++;
       if (e.sinceLastPull) g.changed++;
     }
-    if (e.monthKey === fi.prevKey) g.prev += e.hours;
-    if (e.monthKey >= fi.fyStartKey && e.monthKey <= fi.monthKey) g.fytd += e.hours;
+    if (e.monthKey === fi.prevKey) g.prev += hours;
+    if (e.monthKey >= fi.fyStartKey && e.monthKey <= fi.monthKey) g.fytd += hours;
   });
 
   const rows = Object.keys(groups).map(k => {
@@ -1077,6 +1087,28 @@ function isMonthLayout_(sheet) {
   if (sheet.getLastColumn() < MONTH_HEADERS.length) return false;
   const head = sheet.getRange(1, 1, 1, MONTH_HEADERS.length).getDisplayValues()[0].map(norm_);
   return MONTH_HEADERS.every((h, i) => head[i] === norm_(h));
+}
+
+// Rewriting a month tab clears A to K on every row and re-sorts them, so other content would be lost or misaligned.
+function monthTabStray_(sheet) {
+  const width = MONTH_HEADERS.length;
+  const last = sheet.getLastRow();
+  if (last < 2) return '';
+  const values = sheet.getRange(2, 1, last - 1, Math.max(sheet.getLastColumn(), width)).getDisplayValues();
+  let afterTotal = false;
+  for (let i = 0; i < values.length; i++) {
+    const v = values[i];
+    const filled = v.some(x => str_(x));
+    const where = v.slice(width).some(x => str_(x)) ? `right of the "${MONTH_HEADERS[width - 1]}" column`
+      : afterTotal && filled ? 'below the Total row'
+        : !str_(v[0]) && filled ? 'in a row with no Customer' : '';
+    if (where) {
+      return `"${sheet.getName()}" has something in row ${i + 2}, ${where}. Updating this tab rewrites and re-sorts ` +
+        'its rows, so that would be lost or end up next to the wrong customer. Move it to another tab, then run this again.';
+    }
+    if (str_(v[0]).toLowerCase() === 'total') afterTotal = true;
+  }
+  return '';
 }
 
 function readMonthRows_(sheet) {

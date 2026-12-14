@@ -89,6 +89,8 @@ Set **Status** to `OK` (fine as is), `Kick back` (send to the user), or `Fixed`.
 
 Time off, breaks, and customers with Billing type Ignore are left out.
 
+Time marked non-billable in Clockify counts toward an Hourly customer's hours unless the `BILLABLE_ONLY` setting is `true` (see [SETUP.md](SETUP.md)). Either way, the entry is still listed and audited.
+
 ## The month tab
 
 There's one tab per month, named for the month and fiscal year, like `November 2026` (or `November 26-27` if your fiscal year starts mid-year). It lists each customer with hours that month, A to Z, then a Total row.
@@ -105,6 +107,7 @@ There's one tab per month, named for the month and fiscal year, like `November 2
 - **Values you type over** Billing ID, Billing type, Rate, or Amount are kept. To go back to the Clients tab value, delete what you typed; it fills back in the next time the script updates the tab.
 - **If a customer's hours drop to zero** after a fix, the script removes the row it added. It keeps the row if you've typed a batch, invoice #, or note.
 - **Rows you added yourself** are never removed.
+- **Don't type below the Total row, in a row without a Customer, or in columns after Note.** To remove a customer, delete its whole row. Updating the tab rewrites and re-sorts its rows, so the script stops and tells you where instead.
 - **A customer name in red** doesn't match any customer on the Clients tab. Fix the spelling.
 - **Changes on the Clients tab**, like a new rate, show up on every month tab in the sheet, including past months.
 
